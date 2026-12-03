@@ -582,6 +582,10 @@ Without a compiler or a runtime, nothing protects you from the operating system.
 
 We consider these features. They keep the framework honest.
 
+## Versioning
+
+Laravel Binary follows [Semantic Versioning](https://semver.org), in binary. The first release is `0.1.0`. The next one is `0.10.0`, then `0.11.0`, then `0.100.0`. Every version number is valid semver and valid binary at the same time. `1.0.0` will happen when we run out of `0`s.
+
 ## Roadmap
 
 Laravel Binary is in **early development**. Our AI agents are working hard to close the gap between announced functionality and existing functionality. The full list is in [ROADMAP.md](ROADMAP.md).
