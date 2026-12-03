@@ -584,7 +584,7 @@ We consider these features. They keep the framework honest.
 
 ## Versioning
 
-Laravel Binary follows [Semantic Versioning](https://semver.org), with every part written as a 4-bit binary number. The first release is `0000.0001.0000`. The next feature release is `0000.0010.0000`, and the next fix is `0000.0001.0001`.
+Laravel Binary follows [Semantic Versioning](https://semver.org), with every part written as a 4-bit binary number. The `v` is binary too: `01110110`. So the first release is `01110110-0000.0001.0000`, the next feature release is `01110110-0000.0010.0000`, and the next fix is `01110110-0000.0001.0001`.
 
 Each part counts from `0000` to `1111`, so there will be at most 15 releases of each kind. After `1111.1111.1111`, the version overflows to `0000.0000.0000`. We consider this a feature.
 
