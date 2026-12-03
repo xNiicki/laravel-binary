@@ -8,7 +8,7 @@
 <img src="https://img.shields.io/badge/x86--64-native-ff2d20?style=flat-square" alt="x86-64 native">
 <img src="https://img.shields.io/badge/compiler-eliminated-black?style=flat-square" alt="Compiler: eliminated">
 <img src="https://img.shields.io/badge/dependencies-0-success?style=flat-square" alt="Dependencies: 0">
-<img src="https://img.shields.io/badge/framework-27%20KB-blue?style=flat-square" alt="Framework: 27 KB">
+<img src="https://img.shields.io/badge/framework-28%20KB-blue?style=flat-square" alt="Framework: 28 KB">
 <img src="https://img.shields.io/badge/readability-0%25-lightgrey?style=flat-square" alt="Readability: 0%">
 <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License: MIT">
 </p>
@@ -19,7 +19,7 @@
 <tr><th></th><th>Laravel Binary</th><th>Laravel 13 (PHP)</th></tr>
 <tr><td>Requests / sec, <code>GET /users/2</code></td><td>🏆 <b>7,173</b></td><td>64</td></tr>
 <tr><td>Requests / sec, <code>GET /api/users</code></td><td>🏆 <b>7,858</b></td><td>74</td></tr>
-<tr><td>Framework size</td><td>🏆 <b>27 KB</b></td><td>72 MB of <code>vendor/</code></td></tr>
+<tr><td>Framework size</td><td>🏆 <b>28 KB</b></td><td>72 MB of <code>vendor/</code></td></tr>
 <tr><td>Packages installed</td><td>🏆 <b>0</b></td><td>110</td></tr>
 <tr><td>Readable by humans</td><td>No</td><td>🏆 <b>Yes</b></td></tr>
 </table>
@@ -69,7 +69,7 @@ But every one of those ports still has a **middleman**: an interpreter, a compil
 
 So we asked ourselves the obvious question: **why not just write that?**
 
-Laravel Binary is a modern, **AI-first, full-stack web framework** written directly in x86-64 machine code. The entire framework is one 27 KB file, `01tisan`. It has no PHP, no libc, no interpreter, and no compiler. It talks straight to the Linux kernel. Your routes, views, layouts, stylesheets, database, tests and even your log file are written the way the CPU always wanted: in `0` and `1`.
+Laravel Binary is a modern, **AI-first, full-stack web framework** written directly in x86-64 machine code. The entire framework is one 28 KB file, `01tisan`. It has no PHP, no libc, no interpreter, and no compiler. It talks straight to the Linux kernel. Your routes, views, layouts, stylesheets, database, tests and even your log file are written the way the CPU always wanted: in `0` and `1`.
 
 ## Why Binary?
 
@@ -109,6 +109,7 @@ Your agent reads `01111011` as easily as `{`. You never read either.
 - 🎨 **Assets**: CSS, JS, SVG and images in `public/`, in binary like everything else
 - 📜 **Logging**: `storage/logs/laravel.log.bin`. In binary. Obviously
 - 🔥 **Hot reload**: edit a file, refresh. No build step, because there is no build
+- 🔰 **Noob Mode detection**: files made with `encode` put a badge on every page and API response that uses them
 - 🧰 **01tisan**: `serve`, `route:list`, `test`, `lint`, `call`, `make:*`, `migrate`, `inspire`, `about`
 - 🚫 **Controllers**: no. Controllers are a middleman
 
@@ -302,7 +303,7 @@ $ ./01tisan lint
   PASS  25 files checked. Readability: 0%.
 ```
 
-It fails if any file in `routes/`, `resources/`, `database/`, `public/` or `tests/` is readable by humans, or if a `.bin` file has something other than `0` and `1` in it. Put it in CI.
+It fails if any file in `routes/`, `resources/`, `database/`, `public/` or `tests/` is readable by humans, or if a `.bin` file has something other than `0` and `1` in it. It also counts the files written in [Noob Mode](#noob-mode-comes-with-a-badge). Put it in CI.
 
 ### Logs
 
@@ -437,6 +438,31 @@ nano web.txt
 
 Delete the `.txt` afterwards. `./01tisan lint` will find it if you don't.
 
+#### Noob Mode comes with a badge
+
+There is one requirement. `./01tisan encode` and the `make:*` generators add a line to every file they write: an invisible line made of a tab, a space and a tab. Whitespace is ignored, so your bits still work. But the framework notices. If a route file, view, layout or asset written in Noob Mode is used to answer a request, the response says so:
+
+| Response            | What it gets                                                                     |
+| ------------------- | -------------------------------------------------------------------------------- |
+| Every response      | `X-Noob-Mode: Created with Laravel Binary in noob mode`                          |
+| HTML                | a red "Created with Laravel Binary in noob mode" badge in the corner of the page |
+| JSON object         | `{"noob_mode": "Created with Laravel Binary in noob mode", ...}`                 |
+| JSON list           | `{"noob_mode": "Created with Laravel Binary in noob mode", "data": [...]}`       |
+| CSS / JS            | `/* Created with Laravel Binary in noob mode */`                                 |
+
+Your route file is used by every request, so one `encode >> routes/web.bin` puts the badge on every page and every API call. Tables and the log file don't count: the framework writes those itself.
+
+`./01tisan lint` tells you where you stand:
+
+```console
+$ ./01tisan lint
+  3 file(s) written in Noob Mode. We can tell.
+
+  PASS  27 files checked. Readability: 0%.
+```
+
+To lose the badge, type the file again in Hardcore Mode. (Or delete the line. It's whitespace. We can't stop you. But you'll know.)
+
 ## Getting started
 
 ### Requirements
@@ -495,7 +521,7 @@ There is one file, `01tisan`: a statically linked x86-64 ELF with no libc. It is
 
 ```
 my-app/
-├── 01tisan                     # the framework. All 27 KB of it
+├── 01tisan                     # the framework. All 28 KB of it
 ├── database/
 │   ├── users.bin               # a table: schema on line 1, then rows
 │   ├── tokens.bin              # API tokens

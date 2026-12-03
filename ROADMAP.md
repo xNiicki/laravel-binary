@@ -6,7 +6,7 @@ Laravel Binary is in **early development**. Our AI agents are working hard to cl
 
 | Feature | Notes |
 | --- | --- |
-| A web server in machine code | 27 KB, no libc, one `sendmsg` per response |
+| A web server in machine code | 28 KB, no libc, one `sendmsg` per response |
 | Routing | `METHOD PATH VIEW [MODEL] [MIDDLEWARE]`, `{parameters}`, redirects |
 | Eloquent (binary driver) | `findOrFail`, `@foreach` over a table, `create()` from a form |
 | Blade | `@extends`, `@section`, `@yield`, `@foreach`, `@csrf`, `{{ }}`, `{!! !!}` |
@@ -16,7 +16,8 @@ Laravel Binary is in **early development**. Our AI agents are working hard to cl
 | Error pages | 401, 404, 405, 419, 422, 500, as HTML or JSON, each with its own signal |
 | Migrations and seeders | `migrate`, `migrate:fresh --seed`, `db:seed` |
 | Tests | `./01tisan test`, `./01tisan call` |
-| Lint | `./01tisan lint`. Readability must be 0% |
+| Lint | `./01tisan lint`. Readability must be 0%, Noob Mode files are counted |
+| Noob Mode badge | files made with `encode` say so on every page and API response |
 | Generators | `make:view`, `make:model`, `make:test` |
 | Static assets | `public/*.bin`, with a `..` jail |
 | Logging | `storage/logs/laravel.log.bin`. In binary |
