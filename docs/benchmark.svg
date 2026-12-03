@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300" role="img" aria-label="Requests per second: Laravel Binary 7,173 vs Laravel PHP 64 on GET /users/2; 7,858 vs 74 on GET /api/users">
+<style>
+text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#e5e5e5}
+.t{font-size:18px;font-weight:700} .st{font-size:13px;fill:#a3a3a3} .l{font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.s{font-size:12px;fill:#a3a3a3} .v{font-size:13px;font-weight:600} .a{font-size:11px;fill:#71717a} .g{stroke:#26262b;stroke-width:1}
+</style>
+<rect width="720" height="300" rx="16" fill="#0b0b0c"/>
+<text x="24" y="36" class="t">Requests per second, one client, same machine</text>
+<rect x="24" y="52" width="12" height="12" rx="3" fill="#ff4b3e"/><text x="42" y="62" class="st">Laravel Binary (27 KB of machine code)</text>
+<rect x="320" y="52" width="12" height="12" rx="3" fill="#8b8fdc"/><text x="338" y="62" class="st">Laravel 13 (PHP 8.4, OPcache, production mode)</text>
+<line x1="190.0" y1="84" x2="190.0" y2="226" class="g"/><text x="190.0" y="244" class="a" text-anchor="middle">0</text><line x1="287.5" y1="84" x2="287.5" y2="226" class="g"/><text x="287.5" y="244" class="a" text-anchor="middle">2,000</text><line x1="385.0" y1="84" x2="385.0" y2="226" class="g"/><text x="385.0" y="244" class="a" text-anchor="middle">4,000</text><line x1="482.5" y1="84" x2="482.5" y2="226" class="g"/><text x="482.5" y="244" class="a" text-anchor="middle">6,000</text><line x1="580.0" y1="84" x2="580.0" y2="226" class="g"/><text x="580.0" y="244" class="a" text-anchor="middle">8,000</text>
+<text x="24" y="107" class="l">GET /users/2</text><text x="24" y="129" class="s">HTML, layout + model</text><path d="M190,92 h345.68375 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-345.68375 z" fill="#ff4b3e"/><text x="547.68375" y="107" class="v">7,173 req/s</text><path d="M190,118 h0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-0 z" fill="#8b8fdc"/><text x="202.0" y="133" class="v">64 req/s</text><text x="24" y="187" class="l">GET /api/users</text><text x="24" y="209" class="s">JSON, @foreach</text><path d="M190,172 h379.0775 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-379.0775 z" fill="#ff4b3e"/><text x="581.0775000000001" y="187" class="v">7,858 req/s</text><path d="M190,198 h0.16249999999999964 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-0.16249999999999964 z" fill="#8b8fdc"/><text x="202.1625" y="213" class="v">74 req/s</text>
+<text x="24" y="280" class="a">Higher is better. Laravel: php -S, config/routes/views cached, SQLite, stock database sessions. Details in the README.</text>
+</svg>

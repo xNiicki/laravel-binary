@@ -8,23 +8,23 @@
 <img src="https://img.shields.io/badge/x86--64-native-ff2d20?style=flat-square" alt="x86-64 native">
 <img src="https://img.shields.io/badge/compiler-eliminated-black?style=flat-square" alt="Compiler: eliminated">
 <img src="https://img.shields.io/badge/dependencies-0-success?style=flat-square" alt="Dependencies: 0">
-<img src="https://img.shields.io/badge/framework-16%20KB-blue?style=flat-square" alt="Framework: 16 KB">
-<img src="https://img.shields.io/badge/readability-00000000%25-lightgrey?style=flat-square" alt="Readability: 00000000%">
+<img src="https://img.shields.io/badge/framework-27%20KB-blue?style=flat-square" alt="Framework: 27 KB">
+<img src="https://img.shields.io/badge/readability-0%25-lightgrey?style=flat-square" alt="Readability: 0%">
 <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License: MIT">
 </p>
 
 **Machine code. Removing the compiler to eliminate the middleman.**
 
 <table>
-<tr><th></th><th>Laravel Binary</th><th>Laravel (PHP)</th></tr>
-<tr><td>Framework size</td><td>🏆 <b>16 KB</b></td><td>Please don't <code>du -sh vendor/</code></td></tr>
-<tr><td>Dependencies</td><td>🏆 <b>0</b></td><td>See <code>composer.lock</code>. Bring snacks.</td></tr>
-<tr><td>Memory while serving</td><td>🏆 <b>72 KB</b></td><td>More</td></tr>
-<tr><td>Middlemen between you and the CPU</td><td>🏆 <b>0</b></td><td>PHP, Zend, opcache, libc, …</td></tr>
+<tr><th></th><th>Laravel Binary</th><th>Laravel 13 (PHP)</th></tr>
+<tr><td>Requests / sec, <code>GET /users/2</code></td><td>🏆 <b>7,173</b></td><td>64</td></tr>
+<tr><td>Requests / sec, <code>GET /api/users</code></td><td>🏆 <b>7,858</b></td><td>74</td></tr>
+<tr><td>Framework size</td><td>🏆 <b>27 KB</b></td><td>72 MB of <code>vendor/</code></td></tr>
+<tr><td>Packages installed</td><td>🏆 <b>0</b></td><td>110</td></tr>
 <tr><td>Readable by humans</td><td>No</td><td>🏆 <b>Yes</b></td></tr>
 </table>
 
-<sub>Measured on our dev box after 15,000 requests. <a href="#performance">Full numbers</a> · Run it yourself: <code>./artisan serve</code></sub>
+<sub>Same machine, same client, same pages. <a href="#performance">Full benchmark</a> · Run it yourself: <code>./01tisan serve</code></sub>
 
 <br><br>
 
@@ -69,7 +69,7 @@ But every one of those ports still has a **middleman**: an interpreter, a compil
 
 So we asked ourselves the obvious question: **why not just write that?**
 
-Laravel Binary is a modern, **AI-first, full-stack web framework** written directly in x86-64 machine code. The entire framework is one 16 KB file, `artisan`. It has no PHP, no libc, no interpreter, and no compiler. It talks straight to the Linux kernel. Your routes, views, stylesheets and database are written the way the CPU always wanted: in `0` and `1`.
+Laravel Binary is a modern, **AI-first, full-stack web framework** written directly in x86-64 machine code. The entire framework is one 27 KB file, `01tisan`. It has no PHP, no libc, no interpreter, and no compiler. It talks straight to the Linux kernel. Your routes, views, layouts, stylesheets, database, tests and even your log file are written the way the CPU always wanted: in `0` and `1`.
 
 ## Why Binary?
 
@@ -97,15 +97,19 @@ Your agent reads `01111011` as easily as `{`. You never read either.
 
 ## Everything you love about Laravel
 
-- 🧭 **Expressive routing**: `routes/web.bin`, one route per line, with `{parameters}`
-- 🥫 **Eloquent ORM**: tables are `database/*.bin`. Route model binding, `findOrFail`, and `create()` from a form
-- 🔪 **Blade**: `{{ $user->name }}`, HTML-escaped, and `@foreach` … `@endforeach`
-- 🎨 **Assets**: CSS, JS, SVG and images in `public/`, written in binary like everything else
-- 🤖 **JSON APIs**: name a view `*.json` and it's served as `application/json`
-- 💥 **Error pages**: a custom `404`, and a `500` when your bits are wrong
-- 🔥 **Hot reload**: routes and views are re-read on every request. Save, refresh, done
-- 🏭 **A built-in web server**: no nginx, no PHP-FPM. One socket, written in machine code
-- 🧰 **Artisan**: `serve`, `route:list`, `inspire`, `about`, and a translator for the weak
+- 🧭 **Expressive routing**: `routes/web.bin`, one route per line, with `{parameters}`, a model and middleware
+- 🥫 **Eloquent ORM**: tables are `database/*.bin`. Route model binding, `findOrFail`, `create()` from a form
+- 🔪 **Blade**: `@extends`, `@section`, `@yield`, `@foreach`, `@csrf`, `{{ }}` escaped, `{!! !!}` raw
+- ✅ **Validation**: mark a column `name*` and it's required. Otherwise `422`
+- 🛡️ **CSRF protection**: `@csrf` in the form, `419` without it
+- 🔐 **API authentication**: Bearer tokens from `database/tokens.bin`, `401` without one
+- 💥 **Errors**: `401`, `404`, `405`, `419`, `422`, `500`, each with its own signal, as HTML or JSON
+- 🌱 **Migrations and seeders**: `migrate`, `migrate:fresh --seed`, `db:seed`
+- 🧪 **Testing**: `./01tisan test`, with `assertStatus` and `assertSee`, and a rolled-back database
+- 🎨 **Assets**: CSS, JS, SVG and images in `public/`, in binary like everything else
+- 📜 **Logging**: `storage/logs/laravel.log.bin`. In binary. Obviously
+- 🔥 **Hot reload**: edit a file, refresh. No build step, because there is no build
+- 🧰 **01tisan**: `serve`, `route:list`, `test`, `lint`, `call`, `make:*`, `migrate`, `inspire`, `about`
 - 🚫 **Controllers**: no. Controllers are a middleman
 
 ## A taste of Laravel Binary
@@ -117,100 +121,116 @@ Your agent reads `01111011` as easily as `{`. You never read either.
 
 00100011 00100000 01001101 01000101 01010100 01001000 01001111 01000100
 00100000 00100000 01010000 01000001 01010100 01001000 00100000 00100000
-00100000 00100000 00100000 00100000 00100000 00100000 00100000 00100000
-00100000 00100000 00100000 00100000 00100000 01010110 01001001 01000101
-01010111 00001010 01000111 01000101 01010100 00100000 00100000 00100000
 ...
 ```
 
-Each line is `METHOD PATH VIEW`. The file above, translated for the reader's convenience:
+Each line is `METHOD PATH VIEW [MODEL] [MIDDLEWARE]`. The file above, translated for the reader's convenience:
 
 ```
-# METHOD  PATH               VIEW
+# METHOD  PATH               VIEW               MODEL    MIDDLEWARE
 GET       /                  welcome
 GET       /hello/{name}      hello
+GET       /users             users/index        users
+GET       /users/{id}        users/show         users
+POST      /users             /users             users
 GET       /api/answer        answer.json
-GET       /api/users/{id}    user.json
+GET       /api/users         api/users.json     users
+GET       /api/users/{id}    api/user.json      users    auth
 ```
 
 ```
-$ ./artisan route:list
+$ ./01tisan route:list
 
   GET     / ................................................ welcome
   GET     /hello/{name} .................................... hello
+  GET     /users ........................................... users/index  → users
+  GET     /users/{id} ...................................... users/show  → users
+  POST    /users ........................................... /users  → users
   GET     /api/answer ...................................... answer.json
-  GET     /api/users/{id} .................................. user.json
+  GET     /api/users ....................................... api/users.json  → users
+  GET     /api/users/{id} .................................. api/user.json  → users  [auth]
 
-  Showing [4] routes
+  Showing [8] routes
 ```
 
-### Views
-
-Views live in `resources/views/*.bin`. `{{ name }}` is replaced with the route parameter of the same name, HTML-escaped:
-
-```
-💾 resources/views/hello.bin   (excerpt, translated)
-
-<h1>Hello, {{ name }}!</h1>
-```
-
-`/hello/Taylor` → **Hello, Taylor!** `/hello/<script>` → harmless. Even machine code does XSS protection.
-
-### JSON APIs
-
-If the view name ends in `.json`, the response is `application/json`:
-
-```
-GET /api/users/{id} user.json
-```
-
-```json
-{"id": "{{ id }}", "name": "User {{ id }}", "type": "01101000 01110101 01101101 01100001 01101110"}
-```
+A view that starts with `/` is a redirect. A view ending in `.json` is served as `application/json`. Use `-` as the model when a route needs middleware but no table.
 
 ### Eloquent models
 
 A model is a table, and a table is a file. `database/users.bin`, translated:
 
 ```
-id|name|email|role
+id|name*|email*|role
 1|Taylor Otwell|taylor@laravel.com|Artisan
 2|Ada Lovelace|ada@analytical.engine|First programmer
 3|Alan Turing|alan@bletchley.park|Machine whisperer
 ```
 
-The first line is the schema. Every line after it is a row. `|` separates the columns. The first column is the `id`.
-
-Give a route a 4th field, the model, and it gets data:
-
-```
-# METHOD  PATH               VIEW               MODEL
-GET       /users             users/index        users
-GET       /users/{id}        users/show         users
-POST      /users             /users             users
-GET       /api/users         api/users.json     users
-GET       /api/users/{id}    api/user.json      users
-```
+The first line is the schema. `|` separates the columns, the first column is the `id`, and a `*` makes a column required.
 
 | Laravel                                   | Laravel Binary                                                    |
 | ----------------------------------------- | ----------------------------------------------------------------- |
 | `User::all()` + `@foreach`                | A route with a model and no `{id}`. The view loops with `@foreach` |
 | `User::findOrFail($id)`                   | A route with a model and `{id}`. No such row? `404`              |
-| `$user->name`                             | `{{ $user->name }}` (or `{{ name }}`, we're not picky)            |
-| `User::create($request->all())`           | A route whose view starts with `/`: the form is saved, then you're redirected there |
-| `$loop->last`                             | `{{ $loop->comma }}`: prints `,` on every row but the last. For JSON. You're welcome |
+| `$user->name`                             | `{{ $user->name }}`                                               |
+| `User::create($request->validated())`     | A route whose view starts with `/`: validate, save, redirect     |
+| `'name' => 'required'`                    | `name*` in the schema                                             |
+| `$loop->last`                             | `{{ $loop->comma }}`: `,` on every row but the last. For JSON     |
 | Auto-increment                            | Highest `id` + 1. We count                                        |
-| Migrations                                | Edit the first line                                               |
 
-`resources/views/users/index.bin`, translated:
+Submit the form on `/users`, and a new row is appended to `database/users.bin`. **In binary.** Your database is a file of `0`s and `1`s that grows as people sign up. Any `|` or line break in a form value becomes a space, so nobody can forge a row.
+
+### Blade
+
+Layouts work the way you know them. `resources/views/users/index.bin`, translated:
 
 ```blade
+@extends('layouts.app')
+
+@section('title', 'Users')
+
+@section('content')
+  <table>
 @foreach($users as $user)
-  <tr><td>{{ $user->id }}</td><td>{{ $user->name }}</td><td>{{ $user->email }}</td></tr>
+    <tr><td>{{ $user->id }}</td><td>{{ $user->name }}</td><td>{{ $user->email }}</td></tr>
 @endforeach
+  </table>
+
+  <form method="post" action="/users">
+    @csrf
+    <input name="name"> <input name="email"> <button>Create user</button>
+  </form>
+@endsection
 ```
 
-Submit the form on `/users`, and a new row is appended to `database/users.bin`. **In binary.** Your database is a file of `0`s and `1`s that grows as people sign up. Form values are `%`-decoded, and any `|` or line break in them becomes a space, so nobody can forge a row.
+`resources/views/layouts/app.bin` has the `<html>`, the nav and the stylesheet, plus `@yield('title')` and `@yield('content')`. `{{ }}` escapes, `{!! !!}` doesn't, and `/hello/<script>` stays harmless.
+
+### Security
+
+- **CSRF**: every page gets a session cookie. `@csrf` puts the matching token in the form. A `POST` without both gets `419 Page Expired`. Routes under `/api/` are exempt, like Laravel's `api` group.
+- **API auth**: give a route `auth` as its 5th field, and it wants `Authorization: Bearer <token>`, checked against `database/tokens.bin`:
+
+```console
+$ curl localhost:8000/api/users/1
+{"status": 401, "message": "EACCES: Permission denied. Send a valid Authorization: Bearer <token> header."}
+
+$ curl -H "Authorization: Bearer binary-demo-token" localhost:8000/api/users/1
+{"id": 1, "name": "Taylor Otwell", "email": "taylor@laravel.com", "role": "Artisan"}
+```
+
+### Errors
+
+Every error is the signal a machine code program would really die of. Error pages live in `resources/views/errors/<code>.bin` and extend `errors.minimal`, just like Laravel's. Under `/api/`, errors are JSON.
+
+| You did                                  | You get                                                         |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| `GET /nope`                              | `404` · `110010100` · SIGSEGV: Segmentation fault. Nothing is mapped at this address. |
+| `GET /users/999`                         | `404`, `findOrFail` in machine code                             |
+| `DELETE /users`                          | `405` · `110010101` · SIGILL: Illegal instruction.             |
+| Forgot `@csrf`                           | `419` · `110100011` · SIGALRM: Page expired.                   |
+| Submitted an empty name                  | `422` · `110100110` · SIGFPE: The name field is required.     |
+| `GET /api/users/1` without a token       | `401` · `110010001` · EACCES: Permission denied.               |
+| Typed a `2` in a `.bin` file             | `500` · `111110100` · SIGBUS: Bus error.                       |
 
 ### Styling
 
@@ -223,48 +243,110 @@ Everything in `public/` is served as a file, minus the `.bin`: `public/css/app.c
 ...
 ```
 
-```html
-<link rel="stylesheet" href="/css/app.css">
-<link rel="icon" href="/favicon.svg">
-```
+`.css`, `.js`, `.svg`, `.png`, `.ico`, `.txt`, `.html` and `.json` get the right `Content-Type`. Paths containing `..` are refused, so `public/` is a jail.
 
-`.css`, `.js`, `.svg`, `.png`, `.ico`, `.txt`, `.html` and `.json` get the right `Content-Type`. Since bits are bits, a PNG works too: `./artisan encode < logo.png > public/logo.png.bin`. Paths containing `..` are refused, so `public/` is a jail.
+### Testing
 
-### Errors
-
-| You did                                  | You get                                                       |
-| ---------------------------------------- | ------------------------------------------------------------- |
-| `GET /nope`                              | `404` rendered from `errors/404.bin`: `110010100 \| Not Found` |
-| `GET /users/999`                         | `404`. `findOrFail` in machine code                           |
-| A route points to a missing view         | `500`                                                         |
-| You typed a `2` in a `.bin` file         | `500`, and you should feel bad                                |
-| `./artisan decode` gets anything but bits | `ERROR  Only 0 and 1 are allowed. This is not a democracy.`   |
-
-Every response is signed:
+Tests are binary too. `tests/users.bin`, translated:
 
 ```
-X-Powered-By: 01001100 01100001 01110010 01100001 01110110 01100101 01101100
+GET /users/2
+200
+ada@analytical.engine
+
+POST /users name=&email=nobody%40example.com
+422
+The name field is required.
 ```
 
-### Artisan
+Each test is a request, the status you expect, and any text the response must contain. A blank line starts the next one.
 
-```bash
-./artisan serve [port]       # the web server, on 127.0.0.1:8000
-./artisan route:list
-./artisan encode             # human → machine (stdin → 0/1)
-./artisan decode             # machine → human (cheating)
-./artisan source             # the framework's source code. All of it.
-./artisan inspire
-./artisan about
-./artisan make:model         # explains how to make a model, which is: type it
-./artisan migrate            # explains why there is nothing to migrate
-./artisan make:controller    # try it
+```console
+$ ./01tisan test
+
+  tests/users.bin
+  ✓ GET /users
+  ✓ GET /users/2
+  ✓ GET /users/999
+  ✓ POST /users
+  ✓ POST /users
+  ✓ POST /users
+  ...
+
+  Tests:    17 passed (39 assertions)
 ```
 
+Tests run without a server, and every database write is rolled back. (It is never written. That's the most reliable rollback there is.) `./01tisan call GET /users/2` makes a single request the same way and prints the raw response.
+
+### Migrations and seeders
+
+`database/seeders/<table>.bin` holds a table's schema and its seed rows.
+
+```console
+$ ./01tisan migrate:fresh --seed
+
+  INFO  Dropping all rows.
+  INFO  Seeding database.
+
+  tokens.bin ..................................... DONE
+  users.bin ...................................... DONE
 ```
-$ ./artisan source
+
+`migrate` creates the tables that are missing, `migrate:fresh` empties them, `db:seed` and `--seed` fill them, and `make:model posts title body` writes a new schema for you.
+
+### Lint
+
+```console
+$ ./01tisan lint
+
+  PASS  25 files checked. Readability: 0%.
+```
+
+It fails if any file in `routes/`, `resources/`, `database/`, `public/` or `tests/` is readable by humans, or if a `.bin` file has something other than `0` and `1` in it. Put it in CI.
+
+### Logs
+
+```console
+$ head -c 71 storage/logs/laravel.log.bin
+01011011 00110010 00110000 00110010 00110110 00101101 00110001 00110010
+
+$ ./01tisan decode < storage/logs/laravel.log.bin
+[2026-12-03 10:08:47] local.INFO: 200 GET /api/users/2
+[2026-12-03 10:08:47] local.INFO: 405 PUT /users
+```
+
+### 01tisan
+
+```console
+$ ./01tisan
+  about             Display basic information about your application
+  call              Make a request without a server   (call GET /users/1 [body])
+  decode            Translate machine to human        (stdin 0/1 -> stdout)
+  encode            Translate human to machine        (stdin -> stdout 0/1)
+  inspire           Display an inspiring quote
+  lint              Fail if any file in the app is readable by humans
+  route:list        List all registered routes
+  serve             Serve the application             (serve [port])
+  source            View the framework source code
+  test              Run the tests in tests/
+ db
+  db:seed           Copy database/seeders into the database
+ make
+  make:controller   Create a new controller class
+  make:middleware   Create a new middleware class
+  make:model        Create a table and its seeder     (make:model posts title body)
+  make:test         Create a new test file            (make:test users)
+  make:view         Create a new view                 (make:view about)
+ migrate
+  migrate           Create missing tables from database/seeders
+  migrate:fresh     Drop all rows                     (--seed to reseed)
+```
+
+`make:view`, `make:model` and `make:test` write real files (in binary) and never overwrite one. `make:controller` and `make:middleware` explain why you don't need one.
+
+```console
+$ ./01tisan source
 01111111 01000101 01001100 01000110 00000010 00000001 00000001 00000000
-00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
 ...
 ```
 
@@ -328,36 +410,32 @@ The ones you'll type most:
 | `{`   | `01111011` | `}`        | `01111101` |
 | `=`   | `00111101` | `:`        | `00111010` |
 | `,`   | `00101100` | `.`        | `00101110` |
+| `@`   | `01000000` | `\|`       | `01111100` |
 
 Non-English characters (`ä`, `€`, `🦄`) are several bytes in UTF-8. You're on your own there. Or see below.
 
-### Noob Mode: `./artisan encode`
+### Noob Mode: `./01tisan encode`
 
 Can't type `01110000` from memory yet? No shame. (Some shame.) The framework comes with its own translator. Write normal text, and let the machine translate it into machine:
 
 ```bash
-# a view
-echo '<h1>Hi</h1>' | ./artisan encode > resources/views/hi.bin
+# a new view, from a template
+./01tisan make:view about
 
-# a whole HTML file
-./artisan encode < my-page.html > resources/views/my-page.bin
+# any file
+./01tisan encode < my-page.html > resources/views/my-page.bin
+./01tisan encode < app.css > public/css/app.css.bin
 
 # append a route, no need to touch the rest of the file
-echo "GET /hi hi" | ./artisan encode >> routes/web.bin
-
-# a stylesheet
-./artisan encode < app.css > public/css/app.css.bin
-
-# a new table, with its schema
-echo "id|title|done" | ./artisan encode > database/todos.bin
+echo "GET /about about" | ./01tisan encode >> routes/web.bin
 
 # edit an existing file
-./artisan decode < routes/web.bin > web.txt
+./01tisan decode < routes/web.bin > web.txt
 nano web.txt
-./artisan encode < web.txt > routes/web.bin && rm web.txt
+./01tisan encode < web.txt > routes/web.bin && rm web.txt
 ```
 
-Delete the `.txt` afterwards. If anyone sees human-readable source in your repo, it's over.
+Delete the `.txt` afterwards. `./01tisan lint` will find it if you don't.
 
 ## Getting started
 
@@ -372,7 +450,7 @@ Delete the `.txt` afterwards. If anyone sees human-readable source in your repo,
 | Docker        | No                                                                |
 | Database      | `database/*.bin`. Your data is already binary                     |
 | Compiler      | Eliminated                                                        |
-| Web server    | The one in `artisan`                                              |
+| Web server    | The one in `01tisan`                                              |
 | Patience      | Only for Hardcore Mode                                            |
 
 ### Installation
@@ -387,103 +465,111 @@ Delete the `.txt` afterwards. If anyone sees human-readable source in your repo,
 2. Start the server:
 
    ```bash
-   ./artisan serve
+   ./01tisan serve
    ```
 
-   Port 8000 taken? `./artisan serve 8123`.
+   Port 8000 taken? `./01tisan serve 8123`.
 
 3. Open `http://127.0.0.1:8000`.
 
-That's it. Nothing was installed. Nothing was compiled. There is no step 4.
+4. Optional: check that everything works:
 
-To stop the server, press `Ctrl+C`. After changing a `.bin` file, do nothing: the next request picks it up.
+   ```bash
+   ./01tisan test
+   ```
+
+That's it. Nothing was installed. Nothing was compiled. To stop the server, press `Ctrl+C`. After changing a `.bin` file, do nothing: the next request picks it up. To reset the database, `./01tisan migrate:fresh --seed`.
 
 ### How it works
 
-There is one file, `artisan`: a statically linked x86-64 ELF with no libc. It is the web server, the router, the template engine and the console:
+There is one file, `01tisan`: a statically linked x86-64 ELF with no libc. It is the web server, the router, the template engine, the ORM, the test runner and the console:
 
-- `./artisan serve` opens a TCP socket on `127.0.0.1` and handles one connection at a time. For every request it parses the request line, decodes `routes/web.bin` from bits, finds the first matching route, decodes the view from bits, fills in `{{ }}`, and writes the response. No caching. Machine code is fast enough to just do it again.
-- If the route has a model, it also decodes `database/<model>.bin`: one row for `{id}` routes, all rows for `@foreach`. A route that redirects saves the posted form first, by encoding a new row into bits and appending it to the file.
-- If no route matches, it looks for `public/<path>.bin` and serves that, decoded.
-- `./artisan route:list`, `encode`, `decode`, `inspire` and `about` are console commands in the same file.
+- `./01tisan serve` opens a TCP socket on `127.0.0.1` and handles one connection at a time. For every request it decodes `routes/web.bin`, finds the first matching route, checks its middleware and CSRF, loads the model's table, renders the view and its layout, and sends the response in a single `sendmsg`.
 - Every `.bin` file is decoded the same way: skip whitespace, collect 8 bits, emit a byte. Anything else aborts.
+- Decoded files are cached in memory, keyed by inode, size and modification time. Edit a file and the next request sees it. Don't, and it is never decoded twice.
+- Writes go the other way: a new row is encoded into bits and appended to the table. So is every log line.
+- If no route matches, it looks for `public/<path>.bin`.
+- `./01tisan test` and `./01tisan call` feed requests straight into the same code, with no socket.
 
 ### Directory structure
 
 ```
 my-app/
-├── artisan                     # the framework. All 16 KB of it
+├── 01tisan                     # the framework. All 27 KB of it
 ├── database/
-│   └── users.bin               # a model, a table and a migration, all in one
+│   ├── users.bin               # a table: schema on line 1, then rows
+│   ├── tokens.bin              # API tokens
+│   └── seeders/                # what migrate:fresh --seed restores
 ├── public/
 │   ├── css/app.css.bin         # the stylesheet. In binary
 │   └── favicon.svg.bin         # the favicon. In binary
 ├── resources/views/
-│   ├── welcome.bin             # the welcome page
+│   ├── layouts/app.bin         # the layout: @yield('title'), @yield('content')
+│   ├── welcome.bin
 │   ├── hello.bin               # route parameters
-│   ├── users/index.bin         # @foreach and a form that writes to the database
+│   ├── users/index.bin         # @foreach and a form with @csrf
 │   ├── users/show.bin          # route model binding
 │   ├── api/users.json.bin      # a JSON API over a model
-│   ├── api/user.json.bin       # one user, as JSON
-│   ├── answer.json.bin         # the answer
-│   └── errors/404.bin          # 110010100 | Not Found
-└── routes/
-    └── web.bin                 # web.php, but honest
+│   ├── api/user.json.bin       # one user, as JSON, behind auth
+│   └── errors/                 # 401 404 405 419 422 500, extending errors.minimal
+├── routes/
+│   └── web.bin                 # web.php, but honest
+├── storage/logs/               # laravel.log.bin, created on first serve
+└── tests/                      # *.bin, run with ./01tisan test
 ```
 
 No `app/`: controllers are middlemen, and models live in `database/`. No `vendor/`: dependencies are middlemen. No `bootstrap/`: the CPU bootstraps itself.
 
 ## Performance
 
-A single client sending sequential requests to `./artisan serve` on our dev box, 3,000 requests per route. Every request re-reads and decodes the route file, the view and the table from bits. There is no cache. Caches are middlemen.
+<p align="center"><img src="docs/benchmark.svg" width="720" alt="Requests per second: Laravel Binary 7,173 vs Laravel 64 on GET /users/2, and 7,858 vs 74 on GET /api/users"></p>
 
-| Route            | What it does                                | Requests / sec | p50 latency | p99 latency |
-| ---------------- | ------------------------------------------- | -------------- | ----------- | ----------- |
-| `/`              | welcome page                                | **3,447**      | 0.17 ms     | 1.68 ms     |
-| `/users`         | table + `@foreach`                          | **3,090**      | 0.29 ms     | 0.84 ms     |
-| `/users/2`       | `findOrFail`                                | **5,162**      | 0.11 ms     | 0.81 ms     |
-| `/api/users`     | table + `@foreach` as JSON                  | **4,967**      | 0.10 ms     | 0.47 ms     |
-| `/css/app.css`   | binary stylesheet                           | **3,013**      | 0.28 ms     | 1.06 ms     |
+We gave both frameworks the same machine, the same single-client benchmark and the same two pages: a user page that extends a layout and loads one row, and a JSON list of all users. Laravel 13.45 is a stock install in production mode on PHP 8.4: OPcache on, `php artisan optimize`, SQLite, and its default database sessions, served by `php -S`. Laravel Binary is served by `./01tisan serve`. Both handle one request at a time.
 
-Memory after 15,000 requests: **72 KB**. `malloc` is a middleman.
+| Route            | What it does                    | Laravel Binary | Laravel (PHP) |
+| ---------------- | ------------------------------- | -------------: | ------------: |
+| `/`              | welcome page with layout        | **8,722** req/s |             |
+| `/users`         | table + `@foreach` + `@csrf`    | **8,294** req/s |             |
+| `/users/2`       | `findOrFail` + layout           | **7,173** req/s | 64 req/s     |
+| `/api/users`     | table + `@foreach` as JSON      | **7,858** req/s | 74 req/s     |
+| `/css/app.css`   | binary stylesheet               | **11,875** req/s |             |
+
+That's roughly **100× faster**, while checking every file for changes on every request and writing every request to a log file. In bits. The machine is shared with other work, so absolute numbers move between runs; the ratio doesn't. Memory after 45,000 requests: **1.8 MB**.
+
+Laravel is faster at one thing: being read by a human. We excluded that category.
 
 ## Battle-tested without a compiler
 
-Without a compiler or a runtime, nothing protects you from the operating system. Building a web server in machine code surfaced some features nobody mentions. Every one of these is real, and every workaround is in the bits:
+Without a compiler or a runtime, nothing protects you from the operating system. Every one of these is real, and every workaround is in the bits:
 
 | Discovery                                                                                     | Workaround                                                  |
 | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | A browser that closes the tab mid-response sends `SIGPIPE`, which kills the whole server      | Responses go out with `MSG_NOSIGNAL`                        |
 | A client that connects and says nothing blocks the server forever                             | `SO_RCVTIMEO`: you get 5 seconds, then you're out           |
-| The smallest build has one memory segment that is writable *and* executable                   | We spent 4 KB of the 16 on security                         |
+| The smallest build has one memory segment that is writable *and* executable                   | We spent 4 KB on security                                   |
+| `/hello/<script>` is a valid route parameter                                                  | Hand-written HTML escaping for `& < > " '`                  |
 | A form field containing `\|` or a line break could forge extra rows in the database           | They're turned into spaces before the row is written        |
 | `/css/../../routes/web` is a valid-looking path                                               | Any `..` in a path is a 404. `public/` is a jail            |
-| `/hello/<script>` is a valid route parameter                                                  | Hand-written HTML escaping for `& < > " '`                  |
-| Restarting the server made the port "already in use" for a minute                             | `SO_REUSEADDR`                                              |
+| A 200 KB form value doesn't fit in a row                                                      | Rows are capped at 4 KB. The request gets a `422`, the database gets nothing |
+| `mkdir -p` writes into the path it creates, and the log path lived in read-only memory        | Paths are copied before anyone writes to them               |
+| Adding layouts, CSRF and logging made pages slower                                             | A decode cache, the log file kept open, one `sendmsg` per response. No page got slower, three got 17–41% faster |
 
 We consider these features. They keep the framework honest.
 
 ## Roadmap
 
-Laravel Binary is in **early development**. Our AI agents are working hard to close the gap between announced functionality and existing functionality.
+Laravel Binary is in **early development**. Our AI agents are working hard to close the gap between announced functionality and existing functionality. The full list is in [ROADMAP.md](ROADMAP.md).
 
 | Feature                                    | Status                   |
 | ------------------------------------------ | ------------------------ |
-| This README                                | ✅ Shipped               |
 | A web server in machine code               | ✅ Shipped, surprisingly |
-| Routing with `{parameters}`                | ✅ Shipped               |
-| Views with escaped `{{ }}`                 | ✅ Shipped               |
-| JSON APIs                                  | ✅ Shipped               |
-| Eloquent (binary driver)                   | ✅ Shipped               |
-| `@foreach`                                 | ✅ Shipped               |
-| Forms and `create()`                       | ✅ Shipped               |
-| Stylesheets, in binary                     | ✅ Shipped               |
-| `%20` in URLs                              | ✅ Shipped               |
-| Hot reload                                 | ✅ Shipped, by accident  |
+| Routing, Eloquent, Blade, layouts          | ✅ Shipped               |
+| CSRF, validation, API auth                 | ✅ Shipped               |
+| Migrations, seeders, tests, lint           | ✅ Shipped               |
+| A log file in binary                       | ✅ Shipped               |
 | Updating and deleting rows                 | 🤖 Agent assigned        |
-| `@if`                                      | 🤖 Agent assigned        |
-| CSRF protection                            | 🤖 Agent assigned        |
-| Validation                                 | 🤖 Agent assigned        |
+| `@if`, `@include`                          | 🤖 Agent assigned        |
+| Middleware chains                          | 🤖 Agent assigned        |
 | More than one request at a time            | 🤖 Agent assigned        |
 | ARM support                                | 💭 Different binary. Under consideration |
 | Controllers                                | 🚫 Middleman             |
@@ -506,11 +592,7 @@ We believe that developers should never be limited by their choice of programmin
 
 ## Contributing
 
-Thank you for considering contributing to Laravel Binary! Pull requests are welcome. Please:
-
-- Keep it binary. A pull request containing human-readable source will be closed with a polite `01101110 01101111`.
-- Hardcore Mode is preferred. Noob Mode is tolerated.
-- Test your change with `./artisan serve` and a browser. The browser is the test suite.
+Thank you for considering contributing to Laravel Binary! Pull requests are welcome. The short version: keep it binary, and keep `./01tisan lint` and `./01tisan test` green. The long version is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Code of Conduct
 
