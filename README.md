@@ -1,30 +1,218 @@
 <div align="center">
 
-<img src="assets/icon.svg" width="96" height="96" alt="Laravel Binary">
+<img src="art/logo.svg" alt="Laravel Binary" width="620">
 
-# Laravel Binary
+### The machine code framework for ambitious applications.
 
-### Machine code. Removing the compiler to eliminate the middleman.
+<p>
+<img src="https://img.shields.io/badge/x86--64-native-ff2d20?style=flat-square" alt="x86-64 native">
+<img src="https://img.shields.io/badge/compiler-eliminated-black?style=flat-square" alt="Compiler: eliminated">
+<img src="https://img.shields.io/badge/dependencies-0-success?style=flat-square" alt="Dependencies: 0">
+<img src="https://img.shields.io/badge/framework-12%20KB-blue?style=flat-square" alt="Framework: 12 KB">
+<img src="https://img.shields.io/badge/readability-00000000%25-lightgrey?style=flat-square" alt="Readability: 00000000%">
+<img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License: MIT">
+</p>
 
-![x86-64](https://img.shields.io/badge/x86--64-native-ff2d20?style=flat-square)
-![dependencies](https://img.shields.io/badge/dependencies-0-success?style=flat-square)
-![framework size](https://img.shields.io/badge/framework-12%20KB-blue?style=flat-square)
-![languages](https://img.shields.io/badge/languages-none-lightgrey?style=flat-square)
-![readability](https://img.shields.io/badge/readability-00000000%25-lightgrey?style=flat-square)
+**Machine code. Removing the compiler to eliminate the middleman.**
 
-**Write once. Execute directly. Read never.**
+<table>
+<tr><th></th><th>Laravel Binary</th><th>Laravel (PHP)</th></tr>
+<tr><td>Framework size</td><td>🏆 <b>12 KB</b></td><td>Please don't <code>du -sh vendor/</code></td></tr>
+<tr><td>Dependencies</td><td>🏆 <b>0</b></td><td>See <code>composer.lock</code>. Bring snacks.</td></tr>
+<tr><td>Memory while serving</td><td>🏆 <b>52 KB</b></td><td>More</td></tr>
+<tr><td>Middlemen between you and the CPU</td><td>🏆 <b>0</b></td><td>PHP, Zend, opcache, libc, …</td></tr>
+<tr><td>Readable by humans</td><td>No</td><td>🏆 <b>Yes</b></td></tr>
+</table>
+
+<sub>Measured on our dev box after 15,000 requests. <a href="#performance">Full numbers</a> · Run it yourself: <code>./artisan serve</code></sub>
+
+<br><br>
+
+<table><tr><td align="center">
+
+💾 **Your code ends up as machine code anyway.**<br>
+So why does every framework make you wait for a compiler? 🤔<br>
+<sub>We removed it. You now write what the CPU reads. Directly. In <code>0</code> and <code>1</code>.</sub>
+
+</td></tr></table>
+
+🧩 **Part of the movement:** Laravel Binary proudly follows<br>
+**[Laravel for Laravel Ports](https://github.com/pihedy/laravel-for-laravel-ports)**, the collection of Laravel ports nobody asked for.<br>
+<sub>Rust, Go, COBOL, BASIC, emoji… and now the bits underneath all of them. 🔌</sub>
+
+[About](#about-laravel-binary) ·
+[Why Binary?](#why-binary) ·
+[A Taste](#a-taste-of-laravel-binary) ·
+[Writing Code](#writing-code) ·
+[Getting Started](#getting-started) ·
+[Performance](#performance) ·
+[Battle-tested](#battle-tested-without-a-compiler) ·
+[Roadmap](#roadmap) ·
+[Contributing](#contributing)
 
 </div>
 
 ---
 
-Every Laravel port so far still has a middleman: an interpreter, a compiler, a runtime, a
-`node_modules` folder the size of a small moon. **Laravel Binary removes all of them.**
+> [!IMPORTANT]
+> **Laravel Binary is an unofficial, satirical project.** It is not affiliated with, endorsed by, or connected to Laravel or Laravel Holdings Inc. "Laravel" is used here purely for parody and commentary.
 
-The framework is one file, `artisan`: 12 KB of x86-64 machine code. No PHP, no libc, no
-interpreter, no package manager. It talks straight to the Linux kernel.
+---
 
-And your application? You write it the way the CPU always wanted: **in `0` and `1`.**
+## About Laravel Binary
+
+Software development is changing. As AI agents become increasingly capable of writing and maintaining application code, the programming language itself is becoming less relevant. Developers no longer need to understand every line of code their applications execute.
+
+Laravel now runs on Rust. Laravel now runs on Go. Somebody ported it to COBOL, then to BASIC, then to emoji.
+
+But every one of those ports still has a **middleman**: an interpreter, a compiler, a runtime, a toolchain. And at the end of the day, all of them turn your code into the same thing: **machine code.**
+
+So we asked ourselves the obvious question: **why not just write that?**
+
+Laravel Binary is a modern, **AI-first, full-stack web framework** written directly in x86-64 machine code. The entire framework is one 12 KB file, `artisan`. It has no PHP, no libc, no interpreter, and no compiler. It talks straight to the Linux kernel. Your routes and views are written the way the CPU always wanted: in `0` and `1`.
+
+## Why Binary?
+
+Every programming language ever invented is a translation layer for binary. We removed the translation layer.
+
+|                              | PHP                     | Binary                                  |
+| ---------------------------- | ----------------------- | --------------------------------------- |
+| Characters in the alphabet   | ~95                     | **2**                                   |
+| Keywords to learn            | ~70                     | **0**                                   |
+| Syntax errors                | Many kinds              | **One kind: "that's not a 0 or a 1"**   |
+| Compiler / interpreter       | Required                | **Eliminated**                          |
+| Runs on                      | Anything with PHP       | **Exactly one CPU family, as intended** |
+| Tabs vs. spaces debate       | Ongoing                 | **Whitespace is ignored. Debate over.** |
+| Context for your AI agent    | Limited                 | **8× more tokens per character**        |
+
+## Built for the AI era
+
+Historically, writing a web application in raw bits has been considered a bad idea. With modern AI agents, we believe this is no longer a limitation.
+
+Your agent reads `01111011` as easily as `{`. You never read either.
+
+> You focus on your ideas.
+> Your agent focuses on the bits.
+> Nobody focuses on maintaining it.
+
+## Everything you love about Laravel
+
+- 🧭 **Expressive routing**: `routes/web.bin`, one route per line, with `{parameters}`
+- 🔪 **Blade-ish templating**: `{{ name }}` echoes route parameters, HTML-escaped
+- 🤖 **JSON APIs**: name a view `*.json` and it's served as `application/json`
+- 💥 **Error pages**: a custom `404`, and a `500` when your bits are wrong
+- 🔥 **Hot reload**: routes and views are re-read on every request. Save, refresh, done
+- 🏭 **A built-in web server**: no nginx, no PHP-FPM. One socket, written in machine code
+- 🧰 **Artisan**: `serve`, `route:list`, `inspire`, `about`, and a translator for the weak
+- 🚫 **Controllers**: no. Controllers are a middleman
+- 🚫 **Eloquent**: no. Your data is already binary
+
+## A taste of Laravel Binary
+
+### Routing
+
+```
+💾 routes/web.bin
+
+00100011 00100000 01001101 01000101 01010100 01001000 01001111 01000100
+00100000 00100000 01010000 01000001 01010100 01001000 00100000 00100000
+00100000 00100000 00100000 00100000 00100000 00100000 00100000 00100000
+00100000 00100000 00100000 00100000 00100000 01010110 01001001 01000101
+01010111 00001010 01000111 01000101 01010100 00100000 00100000 00100000
+...
+```
+
+Each line is `METHOD PATH VIEW`. The file above, translated for the reader's convenience:
+
+```
+# METHOD  PATH               VIEW
+GET       /                  welcome
+GET       /hello/{name}      hello
+GET       /api/answer        answer.json
+GET       /api/users/{id}    user.json
+```
+
+```
+$ ./artisan route:list
+
+  GET     / ................................................ welcome
+  GET     /hello/{name} .................................... hello
+  GET     /api/answer ...................................... answer.json
+  GET     /api/users/{id} .................................. user.json
+
+  Showing [4] routes
+```
+
+### Views
+
+Views live in `resources/views/*.bin`. `{{ name }}` is replaced with the route parameter of the same name, HTML-escaped:
+
+```
+💾 resources/views/hello.bin   (excerpt, translated)
+
+<h1>Hello, {{ name }}!</h1>
+```
+
+`/hello/Taylor` → **Hello, Taylor!** `/hello/<script>` → harmless. Even machine code does XSS protection.
+
+### JSON APIs
+
+If the view name ends in `.json`, the response is `application/json`:
+
+```
+GET /api/users/{id} user.json
+```
+
+```json
+{"id": "{{ id }}", "name": "User {{ id }}", "type": "01101000 01110101 01101101 01100001 01101110"}
+```
+
+### Errors
+
+| You did                                  | You get                                                       |
+| ---------------------------------------- | ------------------------------------------------------------- |
+| `GET /nope`                              | `404` rendered from `errors/404.bin`: `110010100 \| Not Found` |
+| A route points to a missing view         | `500`                                                         |
+| You typed a `2` in a `.bin` file         | `500`, and you should feel bad                                |
+| `./artisan decode` gets anything but bits | `ERROR  Only 0 and 1 are allowed. This is not a democracy.`   |
+
+Every response is signed:
+
+```
+X-Powered-By: 01001100 01100001 01110010 01100001 01110110 01100101 01101100
+```
+
+### Artisan
+
+```bash
+./artisan serve [port]       # the web server, on 127.0.0.1:8000
+./artisan route:list
+./artisan encode             # human → machine (stdin → 0/1)
+./artisan decode             # machine → human (cheating)
+./artisan source             # the framework's source code. All of it.
+./artisan inspire
+./artisan about
+./artisan make:controller    # try it
+./artisan make:model         # try it
+./artisan migrate            # try it
+```
+
+```
+$ ./artisan source
+01111111 01000101 01001100 01000110 00000010 00000001 00000001 00000000
+00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+...
+```
+
+The framework is open source. That is the source.
+
+## Writing code
+
+### Hardcore Mode: the official way
+
+This is how Laravel Binary is meant to be written. You open your editor and type bits.
+
+Every 8 bits are one character. Spaces and line breaks between them are ignored, so format them however you like. Anything that is not `0`, `1` or whitespace is a fatal error.
 
 ```
 01001000 01101001
@@ -32,65 +220,7 @@ And your application? You write it the way the CPU always wanted: **in `0` and `
 
 That says `Hi`. Congratulations, you can now read Laravel Binary.
 
----
-
-## Table of contents
-
-- [Getting started](#getting-started)
-- [How it works](#how-it-works)
-- [Hardcore Mode: the official way](#hardcore-mode-the-official-way)
-- [Noob Mode: `./artisan encode`](#noob-mode-artisan-encode)
-- [Building an application](#building-an-application)
-- [Artisan commands](#artisan-commands)
-- [What you cannot build](#what-you-cannot-build)
-- [FAQ](#faq)
-
----
-
-## Getting started
-
-Requirements: an x86-64 Linux machine. That's it. That's the list.
-
-```bash
-git clone https://github.com/xNiicki/laravel-binary && cd laravel-binary
-./artisan serve
-```
-
-Open <http://127.0.0.1:8000>. Nothing was installed. Nothing was compiled.
-Port taken? `./artisan serve 8123`.
-
-> On a Mac or ARM? Your CPU speaks a different binary. Use an x86-64 Linux box or VM.
-
-## How it works
-
-An application is two kinds of files:
-
-```
-routes/web.bin              ← your routes
-resources/views/*.bin       ← your pages (HTML or JSON)
-```
-
-Every `.bin` file is plain text that contains only `0`, `1` and whitespace. Every 8 bits make
-one character. Spaces and line breaks between them are ignored, so format them however you like.
-Anything else in the file is a fatal error:
-
-```
-ERROR  Only 0 and 1 are allowed. This is not a democracy.
-```
-
-The framework reads your files on every request, so there's nothing to compile, build or restart.
-Save the file and refresh.
-
----
-
-## Hardcore Mode: the official way
-
-This is how Laravel Binary is meant to be written. You open your editor and type bits.
-
-### Your first route
-
-You want the URL `/hi` to show the view `hi`. A route is one line: `METHOD PATH VIEW`.
-So you type `GET /hi hi` and a line break, in binary, into `routes/web.bin`:
+**Your first route.** You want `/hi` to show the view `hi`, so you type `GET /hi hi` and a line break into `routes/web.bin`:
 
 ```
 01000111 01000101 01010100 00100000 00101111 01101000 01101001 00100000
@@ -105,47 +235,41 @@ Spelled out:
 01101000 h     01101001 i     00001010 (line break: end of route)
 ```
 
-### Your first view
-
-Create `resources/views/hi.bin` and type `<h1>Hi</h1>`:
+**Your first view.** Create `resources/views/hi.bin` and type `<h1>Hi</h1>`:
 
 ```
 00111100 01101000 00110001 00111110 01001000 01101001 00111100 00101111
 01101000 00110001 00111110 00001010
 ```
 
-Visit <http://127.0.0.1:8000/hi>. You just shipped a feature without a compiler.
+Visit `http://127.0.0.1:8000/hi`. You just shipped a feature without a compiler.
 
-### Cheat sheet
+#### Cheat sheet
 
 You don't need a table. Real artisans compute:
 
-| What | Pattern | Example |
-|---|---|---|
-| Uppercase letter | `010` + its position in the alphabet as 5 bits | `H` is letter 8 → `010` `01000` → `01001000` |
-| Lowercase letter | `011` + its position as 5 bits | `i` is letter 9 → `011` `01001` → `01101001` |
-| Digit | `0011` + the digit as 4 bits | `7` → `0011` `0111` → `00110111` |
+| What             | Pattern                                         | Example                                        |
+| ---------------- | ----------------------------------------------- | ---------------------------------------------- |
+| Uppercase letter | `010` + its position in the alphabet as 5 bits  | `H` is letter 8 → `010` `01000` → `01001000`   |
+| Lowercase letter | `011` + its position as 5 bits                  | `i` is letter 9 → `011` `01001` → `01101001`   |
+| Digit            | `0011` + the digit as 4 bits                    | `7` → `0011` `0111` → `00110111`               |
 
 The ones you'll type most:
 
-| Char | Bits | Char | Bits |
-|---|---|---|---|
+| Char  | Bits       | Char       | Bits       |
+| ----- | ---------- | ---------- | ---------- |
 | space | `00100000` | line break | `00001010` |
-| `/` | `00101111` | `"` | `00100010` |
-| `<` | `00111100` | `>` | `00111110` |
-| `{` | `01111011` | `}` | `01111101` |
-| `=` | `00111101` | `:` | `00111010` |
-| `,` | `00101100` | `.` | `00101110` |
+| `/`   | `00101111` | `"`        | `00100010` |
+| `<`   | `00111100` | `>`        | `00111110` |
+| `{`   | `01111011` | `}`        | `01111101` |
+| `=`   | `00111101` | `:`        | `00111010` |
+| `,`   | `00101100` | `.`        | `00101110` |
 
-Non-English characters (`ä`, `€`, `🦄`) are several bytes in UTF-8. You're on your own there. Or see
-below.
+Non-English characters (`ä`, `€`, `🦄`) are several bytes in UTF-8. You're on your own there. Or see below.
 
----
+### Noob Mode: `./artisan encode`
 
-## Noob Mode: `./artisan encode`
-
-Can't type `01110000` from memory yet? No shame. (Some shame.) The framework comes with its own
-translator. Write normal text, and let the machine translate it into machine:
+Can't type `01110000` from memory yet? No shame. (Some shame.) The framework comes with its own translator. Write normal text, and let the machine translate it into machine:
 
 ```bash
 # a view
@@ -156,17 +280,8 @@ echo '<h1>Hi</h1>' | ./artisan encode > resources/views/hi.bin
 
 # append a route, no need to touch the rest of the file
 echo "GET /hi hi" | ./artisan encode >> routes/web.bin
-```
 
-To read binary (also cheating):
-
-```bash
-./artisan decode < routes/web.bin
-```
-
-To edit an existing file:
-
-```bash
+# edit an existing file
 ./artisan decode < routes/web.bin > web.txt
 nano web.txt
 ./artisan encode < web.txt > routes/web.bin && rm web.txt
@@ -174,154 +289,157 @@ nano web.txt
 
 Delete the `.txt` afterwards. If anyone sees human-readable source in your repo, it's over.
 
----
+## Getting started
 
-## Building an application
+### Requirements
 
-### Routes
+| Component     | Supported                                                         |
+| ------------- | ----------------------------------------------------------------- |
+| CPU           | x86-64. Other CPUs speak a different binary. That's a them problem |
+| OS            | Linux. The framework talks to the kernel directly, by syscall number |
+| PHP           | Not needed. Not wanted.                                           |
+| Composer      | See PHP                                                           |
+| Docker        | No                                                                |
+| Compiler      | Eliminated                                                        |
+| Web server    | The one in `artisan`                                              |
+| Patience      | Only for Hardcore Mode                                            |
 
-`routes/web.bin` holds one route per line: `METHOD PATH VIEW`. Spaces between the parts can be
-as wide as you like. Lines starting with `#` are comments (yes, a binary comment).
+### Installation
 
-```
-# METHOD  PATH               VIEW
-GET       /                  welcome
-GET       /hello/{name}      hello
-GET       /api/answer        answer.json
-GET       /api/users/{id}    user.json
-```
+1. Clone the repository:
 
-The first route that matches wins. If nothing matches, the user gets a 404.
+   ```bash
+   git clone https://github.com/xNiicki/laravel-binary.git my-app
+   cd my-app
+   ```
 
-Check what's registered:
+2. Start the server:
 
-```console
-$ ./artisan route:list
+   ```bash
+   ./artisan serve
+   ```
 
-  GET     / ................................................ welcome
-  GET     /hello/{name} .................................... hello
-  GET     /api/answer ...................................... answer.json
-  GET     /api/users/{id} .................................. user.json
+   Port 8000 taken? `./artisan serve 8123`.
 
-  Showing [4] routes
-```
+3. Open `http://127.0.0.1:8000`.
 
-### Views
+That's it. Nothing was installed. Nothing was compiled. There is no step 4.
 
-The view `hello` lives in `resources/views/hello.bin`. Subfolders work: the view
-`errors/404` is `resources/views/errors/404.bin`.
+To stop the server, press `Ctrl+C`. After changing a `.bin` file, do nothing: the next request picks it up.
 
-### Route parameters
+### How it works
 
-A `{name}` in the path captures that part of the URL. Use it in the view with `{{ name }}`:
+There is one file, `artisan`: a statically linked x86-64 ELF with no libc. It is the web server, the router, the template engine and the console:
 
-```
-GET /hello/{name} hello
-```
+- `./artisan serve` opens a TCP socket on `127.0.0.1` and handles one connection at a time. For every request it parses the request line, decodes `routes/web.bin` from bits, finds the first matching route, decodes the view from bits, fills in `{{ }}`, and writes the response. No caching. Machine code is fast enough to just do it again.
+- `./artisan route:list`, `encode`, `decode`, `inspire` and `about` are console commands in the same file.
+- Every `.bin` file is decoded the same way: skip whitespace, collect 8 bits, emit a byte. Anything else aborts.
 
-```html
-<h1>Hello, {{ name }}!</h1>
-```
-
-`/hello/Taylor` shows **Hello, Taylor!**. Values are HTML-escaped automatically, so
-`/hello/<script>` is harmless. Up to 8 parameters per route; unknown ones print nothing.
-
-### JSON APIs
-
-If the view name ends in `.json`, the response is sent as `application/json`:
+### Directory structure
 
 ```
-GET /api/users/{id} user.json
+my-app/
+├── artisan                     # the framework. All 12 KB of it
+├── resources/views/
+│   ├── welcome.bin             # the welcome page
+│   ├── hello.bin               # route parameters
+│   ├── answer.json.bin         # a JSON API
+│   ├── user.json.bin           # a JSON API with parameters
+│   └── errors/404.bin          # 110010100 | Not Found
+└── routes/
+    └── web.bin                 # web.php, but honest
 ```
 
-```json
-{"id": "{{ id }}", "name": "User {{ id }}"}
-```
+No `app/`: controllers and models are middlemen. No `vendor/`: dependencies are middlemen. No `bootstrap/`: the CPU bootstraps itself.
 
-### 404 page
+## Performance
 
-Edit `resources/views/errors/404.bin`. Delete it and you get a built-in one.
+A single client sending sequential requests to `./artisan serve` on our dev box, 5,000 requests per route. Every request re-reads and decodes the route file and the view from bits:
 
-### Errors
+| Route            | Requests / sec | p50 latency | p99 latency |
+| ---------------- | -------------- | ----------- | ----------- |
+| `/`              | **7,414**      | 0.09 ms     | 0.57 ms     |
+| `/hello/Taylor`  | **5,868**      | 0.08 ms     | 0.82 ms     |
+| `/api/answer`    | **5,877**      | 0.10 ms     | 0.83 ms     |
 
-A route that points to a missing view, or a `.bin` file with anything other than `0` and `1` in
-it, gives a `500`. Check your bits.
+Memory after 15,000 requests: **52 KB**. `malloc` is a middleman.
 
-### Every response comes with
+## Battle-tested without a compiler
 
-```
-X-Powered-By: 01001100 01100001 01110010 01100001 01110110 01100101 01101100
-```
+Without a compiler or a runtime, nothing protects you from the operating system. Building a web server in machine code surfaced some features nobody mentions. Every one of these is real, and every workaround is in the bits:
 
----
+| Discovery                                                                                     | Workaround                                                  |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| A browser that closes the tab mid-response sends `SIGPIPE`, which kills the whole server      | Responses go out with `MSG_NOSIGNAL`                        |
+| A client that connects and says nothing blocks the server forever                             | `SO_RCVTIMEO`: you get 5 seconds, then you're out           |
+| The smallest build has one memory segment that is writable *and* executable                   | We spent 4 KB on security. The framework is 12 KB, not 8    |
+| `/hello/<script>` is a valid route parameter                                                  | Hand-written HTML escaping for `& < > " '`                  |
+| Restarting the server made the port "already in use" for a minute                             | `SO_REUSEADDR`                                              |
 
-## Artisan commands
+We consider these features. They keep the framework honest.
 
-```console
-$ ./artisan
-  about            Display basic information about your application
-  decode           Translate machine to human   (stdin 0/1 -> stdout)
-  encode           Translate human to machine   (stdin -> stdout 0/1)
-  inspire          Display an inspiring quote
-  make:controller  Create a new controller class
-  make:model       Create a new Eloquent model class
-  migrate          Run the database migrations
-  route:list       List all registered routes
-  serve            Serve the application  (./artisan serve [port])
-  source           View the framework source code
-```
+## Roadmap
 
-`make:controller`, `make:model` and `migrate` exist. Try them.
+Laravel Binary is in **early development**. Our AI agents are working hard to close the gap between announced functionality and existing functionality.
 
-### Reading the framework source
+| Feature                                    | Status                   |
+| ------------------------------------------ | ------------------------ |
+| This README                                | ✅ Shipped               |
+| A web server in machine code               | ✅ Shipped, surprisingly |
+| Routing with `{parameters}`                | ✅ Shipped               |
+| Views with escaped `{{ }}`                 | ✅ Shipped               |
+| JSON APIs                                  | ✅ Shipped               |
+| Hot reload                                 | ✅ Shipped, by accident  |
+| `%20` in URLs                              | 🤖 Agent assigned        |
+| Reading `POST` bodies (forms)              | 🤖 Agent assigned        |
+| `@if`, `@foreach`                          | 🤖 Agent assigned        |
+| More than one request at a time            | 🤖 Agent assigned        |
+| ARM support                                | 💭 Different binary. Under consideration |
+| Eloquent                                   | 🚫 Your data is already binary |
+| Controllers                                | 🚫 Middleman             |
+| A compiler                                 | 🚫 That's the whole point |
 
-The framework is open source. Here's the source:
+## Agentic development
 
-```console
-$ ./artisan source
-01111111 01000101 01001100 01000110 00000010 00000001 00000001 00000000
-00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
-...
-```
+Laravel Binary is designed to be written by AI agents from day one. For the best results:
 
-Contributions are welcome. Please keep them binary.
+1. Describe what you want in plain language.
+2. Let your agent generate the `0`s and the `1`s.
+3. Commit with confidence.
+4. Do not read the diff. It's 8 bits per character.
 
----
+## Philosophy
 
-## What you cannot build
+We believe that developers should never be limited by their choice of programming language, their understanding of the underlying technology, or the existence of a programming language at all.
 
-Laravel Binary is for websites and APIs that show things. It is not for websites that *do* things.
+**The future of web development is `01100010 01101001 01101110 01100001 01110010 01111001`.**
 
-- **No logic:** no `if`, no loops. A view is a page with some blanks filled in.
-- **No forms:** request bodies are ignored. You can route `POST`, but you can't read what was posted.
-- **No database, sessions or auth.** Your data is already binary.
-- **No controllers.** Controllers are a middleman.
-- **One request at a time.** Zero race conditions.
-- **`%20` in URLs isn't decoded**, and files can be at most 1 MB (of bits).
-- **Only x86-64 Linux.**
+## Contributing
 
-## FAQ
+Thank you for considering contributing to Laravel Binary! Pull requests are welcome. Please:
 
-**Is this production ready?** `01101110 01101111`
+- Keep it binary. A pull request containing human-readable source will be closed with a polite `01101110 01101111`.
+- Hardcore Mode is preferred. Noob Mode is tolerated.
+- Test your change with `./artisan serve` and a browser. The browser is the test suite.
 
-**Why not hex?** Hex is binary for people who gave up.
+## Code of Conduct
 
-**How do I report a bug?** Send the exact bit. We'll flip it.
+Be kind and respectful to everyone, including the people who have to review a diff made of `0` and `1`.
 
-**How much memory does it use?** About 2 MB, always. `malloc` is a middleman.
+## Security Vulnerabilities
 
-**Can I run this on ARM?** Different CPU, different binary. This is a feature.
-
-## Part of the movement
-
-Proudly following [Laravel for COBOL](https://github.com/pihedy/laravel-cobol),
-[Laravel Smiley](https://github.com/pihedy/laravel-smiley),
-[Laravel HolyC](https://github.com/parablesoft/laravel-holyc) and friends in the collection of
-[Laravel ports nobody asked for](https://github.com/pihedy/laravel-for-laravel-ports).
-
-> Parody project. Not affiliated with Laravel, Laravel LLC or Taylor Otwell. Laravel is a trademark
-> of Laravel LLC.
+If you discover a security vulnerability in Laravel Binary, please report it privately through [GitHub Security Advisories](../../security/advisories/new) rather than opening a public issue. Please tell us which bit. We'll flip it.
 
 ## License
 
-MIT, or in the framework's native tongue: `01001101 01001001 01010100`.
+Laravel Binary is open-sourced software licensed under the [MIT license](LICENSE), or in the framework's native tongue: `01001101 01001001 01010100`.
+
+---
+
+<div align="center">
+
+**Laravel Binary `01`** Machine code. Removing the compiler to eliminate the middleman.
+
+<sub>Laravel Binary is an unofficial satirical project and is not affiliated with Laravel or Laravel Holdings Inc.</sub>
+
+</div>
